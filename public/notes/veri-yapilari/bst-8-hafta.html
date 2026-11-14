@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Binary Search Tree tanımı, işlemleri, dolaşma yöntemleri ve yardımcı fonksiyon kullanmadan Java kod örnekleri." />
+    <title>Binary Search Tree (BST) — 8. Hafta</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #070b17;
+        color: #e5e7eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 15% 0%, rgba(37, 99, 235, .22), transparent 35rem),
+          radial-gradient(circle at 85% 20%, rgba(124, 58, 237, .18), transparent 32rem),
+          #070b17;
+        line-height: 1.7;
+      }
+      main { width: min(960px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 80px; }
+      nav { margin-bottom: 40px; }
+      nav a { color: #93c5fd; text-decoration: none; }
+      nav a:hover { text-decoration: underline; }
+      header, section {
+        background: rgba(15, 23, 42, .78);
+        border: 1px solid rgba(148, 163, 184, .16);
+        border-radius: 22px;
+        padding: clamp(22px, 4vw, 38px);
+        margin-bottom: 22px;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, .18);
+      }
+      .eyebrow { color: #a78bfa; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+      h1 { margin: 8px 0 14px; font-size: clamp(2rem, 5vw, 3.7rem); line-height: 1.08; }
+      h2 { margin-top: 0; color: #bfdbfe; }
+      h3 { color: #c4b5fd; margin-top: 28px; }
+      p, li { color: #cbd5e1; }
+      strong { color: #f8fafc; }
+      .tree {
+        margin: 24px 0;
+        padding: 22px;
+        border-radius: 16px;
+        background: #030712;
+        color: #67e8f9;
+        font: 700 1rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        overflow-x: auto;
+      }
+      .rule-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .rule { padding: 16px; border-radius: 14px; background: rgba(30, 41, 59, .78); }
+      .rule span { display: block; color: #a78bfa; font-size: .78rem; font-weight: 800; letter-spacing: .08em; }
+      pre {
+        margin: 16px 0 0;
+        padding: 22px;
+        border: 1px solid rgba(96, 165, 250, .2);
+        border-radius: 16px;
+        background: #020617;
+        color: #dbeafe;
+        overflow-x: auto;
+        font: .9rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      code { font-family: inherit; }
+      .note { border-left: 3px solid #8b5cf6; padding-left: 16px; }
+      .outputs { display: grid; gap: 8px; padding: 0; list-style: none; }
+      .outputs li { padding: 10px 14px; border-radius: 10px; background: rgba(30, 41, 59, .7); }
+      @media (max-width: 680px) { .rule-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="/notes/gelecek-donem/veri-yapilari">← Veri Yapıları dersine dön</a></nav>
+
+      <header>
+        <div class="eyebrow">Veri Yapıları · 8. Hafta</div>
+        <h1>Binary Search Tree (BST)</h1>
+        <p>BST'nin temel kuralını, ekleme-aramayı-silmeyi ve üç ağaç dolaşma biçimini tek bir örnek üzerinden öğren.</p>
+      </header>
+
+      <section>
+        <h2>1. BST nedir?</h2>
+        <p><strong>Binary Search Tree (İkili Arama Ağacı)</strong>, her düğümün en fazla iki çocuğa sahip olduğu ve değerlerin sıralama kuralına göre yerleştirildiği ağaç yapısıdır.</p>
+        <div class="rule-grid">
+          <div class="rule"><span>SOL ALT AĞAÇ</span>Kökten küçük değerler</div>
+          <div class="rule"><span>KÖK</span>Karşılaştırılan değer</div>
+          <div class="rule"><span>SAĞ ALT AĞAÇ</span>Kökten büyük değerler</div>
+        </div>
+        <pre class="tree" aria-label="Örnek ikili arama ağacı">        50
+       /  \
+     30    70
+    / \    / \
+   20 40  60 80</pre>
+        <p>Bu örnekte inorder dolaşma sonucu <strong>20, 30, 40, 50, 60, 70, 80</strong> olur; yani BST değerleri küçükten büyüğe verir.</p>
+      </section>
+
+      <section>
+        <h2>2. Temel işlemler</h2>
+        <h3>Ekleme</h3>
+        <ol>
+          <li>Kökten başlanır ve eklenecek değer mevcut düğümle karşılaştırılır.</li>
+          <li>Küçükse sola, büyükse sağa ilerlenir.</li>
+          <li>Boş bağlantı bulunduğunda yeni düğüm oraya eklenir.</li>
+        </ol>
+        <h3>Arama</h3>
+        <p>Aranan değer düğüm değerine eşitse arama biter. Küçükse sol, büyükse sağ alt ağaçta devam edilir. Boş bağlantıya ulaşılırsa değer ağaçta yoktur.</p>
+        <h3>Silme</h3>
+        <ol>
+          <li><strong>Yaprak düğüm:</strong> Ebeveyn bağlantısı doğrudan boş yapılır.</li>
+          <li><strong>Tek çocuklu düğüm:</strong> Düğümün yerine tek çocuğu bağlanır.</li>
+          <li><strong>İki çocuklu düğüm:</strong> Sağ alt ağacın en küçük değeri (inorder successor) düğüme taşınır; eski successor düğümü kaldırılır.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3. Ağaç dolaşma yöntemleri</h2>
+        <ul class="outputs">
+          <li><strong>Preorder (Kök → Sol → Sağ):</strong> 50, 30, 20, 40, 70, 60, 80</li>
+          <li><strong>Inorder (Sol → Kök → Sağ):</strong> 20, 30, 40, 50, 60, 70, 80</li>
+          <li><strong>Postorder (Sol → Sağ → Kök):</strong> 20, 40, 30, 60, 80, 70, 50</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Yardımcı fonksiyon kullanmadan Java örneği</h2>
+        <p class="note">Aşağıdaki örnekte ekleme, arama, silme ve dolaşma işlemleri ayrı metotlara bölünmemiştir. Tüm işlem akışı yalnızca Java programının zorunlu giriş noktası olan <code>main</code> içinde gösterilir.</p>
+        <pre><code>import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class BSTOrnegi {
+    static class Node {
+        int data;
+        Node left;
+        Node right;
+    }
+
+    public static void main(String[] args) {
+        Node root = null;
+
+        // EKLEME: yardımcı fonksiyon yok
+        int[] values = {50, 30, 70, 20, 40, 60, 80};
+        for (int value : values) {
+            Node added = new Node();
+            added.data = value;
+
+            if (root == null) {
+                root = added;
+            } else {
+                Node current = root;
+                Node parent = null;
+
+                while (current != null) {
+                    parent = current;
+                    if (value &lt; current.data) {
+                        current = current.left;
+                    } else if (value &gt; current.data) {
+                        current = current.right;
+                    } else {
+                        break; // Aynı değer ikinci kez eklenmez.
+                    }
+                }
+
+                if (current == null) {
+                    if (value &lt; parent.data) parent.left = added;
+                    else parent.right = added;
+                }
+            }
+        }
+
+        // ARAMA: 60 değerini iteratif ara
+        int searched = 60;
+        Node current = root;
+        while (current != null &amp;&amp; current.data != searched) {
+            if (searched &lt; current.data) current = current.left;
+            else current = current.right;
+        }
+        System.out.println(current != null ? "60 bulundu" : "60 bulunamadı");
+
+        // SİLME: 50 değerini sil (0, 1 ve 2 çocuk durumu birlikte)
+        int deleted = 50;
+        Node parent = null;
+        current = root;
+
+        while (current != null &amp;&amp; current.data != deleted) {
+            parent = current;
+            if (deleted &lt; current.data) current = current.left;
+            else current = current.right;
+        }
+
+        if (current != null) {
+            if (current.left != null &amp;&amp; current.right != null) {
+                Node successorParent = current;
+                Node successor = current.right;
+                while (successor.left != null) {
+                    successorParent = successor;
+                    successor = successor.left;
+                }
+                current.data = successor.data;
+                parent = successorParent;
+                current = successor;
+            }
+
+            Node child = current.left != null ? current.left : current.right;
+            if (parent == null) root = child;
+            else if (parent.left == current) parent.left = child;
+            else parent.right = child;
+        }
+
+        // PREORDER: tek yığınla, yardımcı fonksiyon yok
+        System.out.print("Preorder: ");
+        Deque&lt;Node&gt; stack = new ArrayDeque&lt;&gt;();
+        if (root != null) stack.push(root);
+        while (!stack.isEmpty()) {
+            Node node = stack.pop();
+            System.out.print(node.data + " ");
+            if (node.right != null) stack.push(node.right);
+            if (node.left != null) stack.push(node.left);
+        }
+
+        // INORDER: yığınla, yardımcı fonksiyon yok
+        System.out.print("\nInorder: ");
+        stack.clear();
+        current = root;
+        while (current != null || !stack.isEmpty()) {
+            while (current != null) {
+                stack.push(current);
+                current = current.left;
+            }
+            current = stack.pop();
+            System.out.print(current.data + " ");
+            current = current.right;
+        }
+
+        // POSTORDER: iki yığınla, yardımcı fonksiyon yok
+        System.out.print("\nPostorder: ");
+        Deque&lt;Node&gt; first = new ArrayDeque&lt;&gt;();
+        Deque&lt;Node&gt; second = new ArrayDeque&lt;&gt;();
+        if (root != null) first.push(root);
+        while (!first.isEmpty()) {
+            Node node = first.pop();
+            second.push(node);
+            if (node.left != null) first.push(node.left);
+            if (node.right != null) first.push(node.right);
+        }
+        while (!second.isEmpty()) {
+            System.out.print(second.pop().data + " ");
+        }
+    }
+}</code></pre>
+      </section>
+    </main>
+  </body>
+</html>

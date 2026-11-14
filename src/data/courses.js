@@ -893,6 +893,30 @@ export const courses = [
           },
         ],
       },
+      {
+        week: 8,
+        title: "Binary Search Tree (BST) ve BST İşlemleri",
+        summary: "Binary Search Tree yapısı; ekleme, arama ve silme işlemleri; preorder, inorder ve postorder gezinmeleri ile örnek ağaçlar.",
+        topics: [
+          "BST tanımı ve kuralları",
+          "Ekleme, arama ve silme",
+          "Preorder, inorder ve postorder",
+          "Örnek ağaçlar",
+          "Yardımcı fonksiyon kullanmadan Java kodu",
+        ],
+        pdfs: [
+          {
+            title: "Binary Search Tree (BST) ve BST İşlemleri — 8. Hafta",
+            type: "PDF",
+            file: "/pdf/veri-yapilari/bst-8-hafta-ders-notu.pdf",
+          },
+          {
+            title: "BST — Fonksiyon Kullanmadan Java Kod Örnekleri",
+            type: "WEB NOTU",
+            file: "/notes/veri-yapilari/bst-8-hafta.html",
+          },
+        ],
+      },
     ],
   },
   {
