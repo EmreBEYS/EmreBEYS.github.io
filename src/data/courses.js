@@ -917,6 +917,19 @@ export const courses = [
           },
         ],
       },
+      {
+        week: 11,
+        title: "AVL Ağacı ve AVL Ağacı İşlemleri",
+        summary: "AVL ağaçlarının dengeli yapısını, denge faktörünü ve ekleme-silme işlemlerinde kullanılan rotasyonları ele alan on birinci hafta ders notu.",
+        topics: ["AVL ağaçları", "Denge faktörü", "Sağ ve sol rotasyonlar", "Ekleme ve silme işlemleri"],
+        pdfs: [
+          {
+            title: "AVL Ağacı ve AVL Ağacı İşlemleri — 11. Hafta",
+            type: "PDF",
+            file: "/pdf/veri-yapilari/AVL Ağacı ve AVL Ağacı İşlemleri-11.hafta Ders notu .pdf",
+          },
+        ],
+      },
     ],
   },
   {
@@ -1023,6 +1036,19 @@ export const courses = [
           },
         ],
       },
+      {
+        week: 10,
+        title: "Veri Madenciliği — 10. Hafta",
+        summary: "Birliktelik kuralları ve Apriori algoritmasını ele alan onuncu hafta ders notu.",
+        topics: ["Birliktelik kuralları", "Apriori algoritması", "Destek ve güven ölçütleri", "Sık öğe kümeleri"],
+        pdfs: [
+          {
+            title: "Birliktelik Kuralları ve Apriori Algoritması — 10. Hafta",
+            type: "PDF",
+            file: "/pdf/Veri Madenciliği/Birliktelik Kuralları ve Apoiri Algoritması-10.hafta.pdf",
+          },
+        ],
+      },
     ],
   },
   {
@@ -1043,6 +1069,19 @@ export const courses = [
             title: "Kontrol Teorisi — Vize Ders Notu",
             type: "PDF",
             file: "/pdf/Kontrol Teorisi/kontrol-teorisi-vize-ders-notu.pdf",
+          },
+        ],
+      },
+      {
+        week: 11,
+        title: "Kontrol Teorisi — 11. Hafta",
+        summary: "Klasik kontrol sistemlerinin temel kavramlarını ele alan on birinci hafta ders notu.",
+        topics: ["Klasik kontrol sistemleri", "Sistem modelleme", "Geri besleme", "Sistem cevabı"],
+        pdfs: [
+          {
+            title: "Klasik Kontrol Sistemlerinin Temelleri — 11. Hafta",
+            type: "PDF",
+            file: "/pdf/Kontrol Teorisi/Klasik Kontrol Sistemlerinin Temelleri-11.hafta Ders Notu.pdf",
           },
         ],
       },
