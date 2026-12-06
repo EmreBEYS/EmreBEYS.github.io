@@ -1166,6 +1166,44 @@ export const courses = [
         ],
       },
       {
+        "week": 9,
+        "title": "Bilgisayar Mühendisliğinde Gelişmeler — 9. Hafta",
+        "summary": "Kuantum mekaniğinin temel postülatlarını ele alan dokuzuncu hafta ders notu.",
+        "topics": [
+          "Kuantum mekaniği",
+          "Postülatlar",
+          "Kuantum durumu",
+          "Ölçüm"
+        ],
+        "pdfs": [
+          {
+            "title": "Kuantum Mekaniğinin Postülatları — 9. Hafta",
+            "type": "PDF",
+            "file": "/pdf/Bilgisayar Mühendisliğinde Gelişmeler/Kuantum Mekaniğinin Postülaları-9.hafta Ders Notu.pdf"
+          }
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Bilgisayar Mühendisliğinde Gelişmeler — 10. Hafta",
+        "summary": "Kuantum sistemleri, Hadamard operatörü ve tek kubit işlemlerini ele alan onuncu hafta ders notu.",
+        "topics": [
+          "Kuantum sistemleri",
+          "Hadamard operatörü",
+          "Kubit",
+          "Süperpozisyon ve ölçüm",
+          "Döndürme ve yansıma",
+          "Kuantum tomografisi"
+        ],
+        "pdfs": [
+          {
+            "title": "Kuantum Sistemlerinin Temelleri ve Kubit İşlemleri — 10. Hafta",
+            "type": "PDF",
+            "file": "/pdf/Bilgisayar Mühendisliğinde Gelişmeler/Kuantum Sistemlerinin Temelleri ve Kubat İşlemleri-10.hafta Ders Notu.pdf"
+          }
+        ]
+      },
+      {
         week: "Ders İçi",
         title: "Bilgisayar Mühendisliğinde Gelişmeler — Ders İçi Notlar",
         summary: "Ders sırasında tutulan ek çalışma notları.",
@@ -1291,6 +1329,24 @@ export const courses = [
             file: "/pdf/Python ile Veri İşleme/Gradient Descent ve optimizasyon-8.hafta Ders notu.pdf",
           },
         ],
+      },
+      {
+        "week": 9,
+        "title": "Python ile Veri İşleme — 9. Hafta",
+        "summary": "Olasılık ve Bayes düşüncesini ele alan dokuzuncu hafta ders notu.",
+        "topics": [
+          "Olasılık",
+          "Koşullu olasılık",
+          "Bayes teoremi",
+          "Bayes düşüncesi"
+        ],
+        "pdfs": [
+          {
+            "title": "Olasılık ve Bayes Düşüncesi — 9. Hafta",
+            "type": "PDF",
+            "file": "/pdf/Python ile Veri İşleme/Olasılık ve Bayes Düşüncesi-9.hafta Ders Notu.pdf"
+          }
+        ]
       },
     ],
   },
