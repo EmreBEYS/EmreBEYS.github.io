@@ -1049,6 +1049,21 @@ export const courses = [
           },
         ],
       },
+      {
+        "week": 11,
+        "title": "Veri Madenciliği — 11. Hafta",
+        "summary": "Metin madenciliğini ele alan on birinci hafta ders notu.",
+        "topics": [
+          "Metin madenciliği"
+        ],
+        "pdfs": [
+          {
+            "title": "Metin Madenciliği — 11. Hafta Ders Notu",
+            "type": "PDF",
+            "file": "/pdf/Veri Madenciliği/Metin Madenciliği-11.hafta Ders Notu.pdf"
+          }
+        ]
+      },
     ],
   },
   {
@@ -1200,6 +1215,22 @@ export const courses = [
             "title": "Kuantum Sistemlerinin Temelleri ve Kubit İşlemleri — 10. Hafta",
             "type": "PDF",
             "file": "/pdf/Bilgisayar Mühendisliğinde Gelişmeler/Kuantum Sistemlerinin Temelleri ve Kubat İşlemleri-10.hafta Ders Notu.pdf"
+          }
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Bilgisayar Mühendisliğinde Gelişmeler — 11. Hafta",
+        "summary": "İki qubitli sistemleri ele alan on birinci hafta ders notu.",
+        "topics": [
+          "İki qubitli sistemler",
+          "Kuantum hesaplama"
+        ],
+        "pdfs": [
+          {
+            "title": "İki Qubitli Sistemler — 11. Hafta Ders Notu",
+            "type": "PDF",
+            "file": "/pdf/Bilgisayar Mühendisliğinde Gelişmeler/İki Qubitli Sistemler-11. Hafta Ders Notu.pdf"
           }
         ]
       },
