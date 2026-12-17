@@ -930,6 +930,19 @@ export const courses = [
           },
         ],
       },
+      {
+        week: 12,
+        title: "Heap Veri Yapısı",
+        summary: "Heap veri yapısını ve temel özelliklerini ele alan ders notu.",
+        topics: ["Heap", "Veri yapıları"],
+        pdfs: [
+          {
+            title: "Heap Veri Yapısı — 12. Hafta",
+            type: "PDF",
+            file: "/pdf/Veri Yapıları/Heap Veri Yapısı-12.hafta Ders Notu.pdf",
+          },
+        ],
+      },
     ],
   },
   {
@@ -1100,6 +1113,19 @@ export const courses = [
           },
         ],
       },
+      {
+        week: 13,
+        title: "Kontrol Teorisi — 13. Hafta",
+        summary: "PID denetleyicinin katsayılarını eşitleme yöntemiyle belirlemeyi ele alan ders notu.",
+        topics: ["PID kontrol", "Katsayı eşitleme"],
+        pdfs: [
+          {
+            title: "Katsayı Eşitleme ile PID Kontrol Tasarımı — 13. Hafta",
+            type: "PDF",
+            file: "/pdf/Kontrol Teorisi/Kat Sayı Eşitleme ile PID kontrol Tasarımı-13.hafta.pdf",
+          },
+        ],
+      },
     ],
   },
   {
@@ -1233,6 +1259,19 @@ export const courses = [
             "file": "/pdf/Bilgisayar Mühendisliğinde Gelişmeler/İki Qubitli Sistemler-11. Hafta Ders Notu.pdf"
           }
         ]
+      },
+      {
+        week: 13,
+        title: "Bilgisayar Mühendisliğinde Gelişmeler — 13. Hafta",
+        summary: "Kuantum bilişimin temel kavramlarını ele alan ders notu.",
+        topics: ["Kuantum bilişim", "Kuantum hesaplama"],
+        pdfs: [
+          {
+            title: "Kuantum Bilişim — 13. Hafta",
+            type: "PDF",
+            file: "/pdf/Bilgisayar Mühendisliğinde Gelişmeler/Kuantum Bilişim-13.hafta Dest Notu.pdf",
+          },
+        ],
       },
       {
         week: "Ders İçi",
@@ -1378,6 +1417,19 @@ export const courses = [
             "file": "/pdf/Python ile Veri İşleme/Olasılık ve Bayes Düşüncesi-9.hafta Ders Notu.pdf"
           }
         ]
+      },
+      {
+        week: 10,
+        title: "Python ile Veri İşleme — 10. Hafta",
+        summary: "Bootstrap yöntemiyle örnekleme ve güven aralığı tahminini ele alan ders notu.",
+        topics: ["İstatistiksel çıkarım", "Bootstrap", "Güven aralığı"],
+        pdfs: [
+          {
+            title: "İstatistiksel Çıkarım, Bootstrap ve Güven Aralığı — 10. Hafta",
+            type: "PDF",
+            file: "/pdf/Python ile Veri İşleme/İstatisktiksel Çıkarım,Bootstrap ve Güven Aralığı-10.hafta Ders Notu.pdf",
+          },
+        ],
       },
     ],
   },
