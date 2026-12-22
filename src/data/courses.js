@@ -943,6 +943,24 @@ export const courses = [
           },
         ],
       },
+      {
+        week: 13,
+        title: "Heap İşlemleri ve Karma Tablolar",
+        summary: "İlk not heap üzerinde ekleme, silme ve heapify işlemlerini, ikinci not ise karma tabloları ve bağlı listeyle çakışma çözümünü ele alıyor.",
+        topics: ["Heapify", "Heap işlemleri", "Hash Table", "Bağlı liste"],
+        pdfs: [
+          {
+            title: "Heap Veri Yapısı ve İşlemleri — 13. Hafta",
+            type: "PDF",
+            file: "/pdf/Veri Yapıları/Heap Veri Yapısı İşlemler-13.hafta Ders Notu.pdf",
+          },
+          {
+            title: "Karma Tablolar (Hash Table) — 13. Hafta",
+            type: "PDF",
+            file: "/pdf/Veri Yapıları/Hash Table-13.hafta Ders Notu.pdf",
+          },
+        ],
+      },
     ],
   },
   {
@@ -1076,6 +1094,19 @@ export const courses = [
             "file": "/pdf/Veri Madenciliği/Metin Madenciliği-11.hafta Ders Notu.pdf"
           }
         ]
+      },
+      {
+        week: 13,
+        title: "XGBoost Algoritması",
+        summary: "XGBoost’ta ağaçların tahmine katkısı, yaprak ağırlıklarının hesaplanması ve λ parametresinin etkisi sayısal örneklerle açıklanıyor.",
+        topics: ["XGBoost", "Gradient boosting", "Yaprak ağırlıkları", "Düzenlileştirme"],
+        pdfs: [
+          {
+            title: "XGBoost Algoritması — 13. Hafta",
+            type: "PDF",
+            file: "/pdf/Veri Madenciliği/XGBoost Algoritması-13.hafta Ders Notu.pdf",
+          },
+        ],
       },
     ],
   },
@@ -1428,6 +1459,19 @@ export const courses = [
             title: "İstatistiksel Çıkarım, Bootstrap ve Güven Aralığı — 10. Hafta",
             type: "PDF",
             file: "/pdf/Python ile Veri İşleme/İstatisktiksel Çıkarım,Bootstrap ve Güven Aralığı-10.hafta Ders Notu.pdf",
+          },
+        ],
+      },
+      {
+        week: 13,
+        title: "Genelleme, Düzenlileştirme ve Çapraz Doğrulama",
+        summary: "Modelin yeni veriler üzerindeki başarısını değerlendirmek için çapraz doğrulama, düzenlileştirme ve veri sızıntısı konuları ele alınıyor.",
+        topics: ["Genelleme", "Regularization", "Cross-validation", "Data leakage"],
+        pdfs: [
+          {
+            title: "Genelleme, Düzenlileştirme, Çapraz Doğrulama ve Veri Sızıntısı — 13. Hafta",
+            type: "PDF",
+            file: "/pdf/Python ile Veri İşleme/Geneleme,Regularization,Cros Validation ve Data Leakage-13.hafta Ders Notu.pdf",
           },
         ],
       },
