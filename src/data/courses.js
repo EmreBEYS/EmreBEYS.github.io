@@ -1108,6 +1108,19 @@ export const courses = [
           },
         ],
       },
+      {
+        week: 14,
+        title: "Random Forest",
+        summary: "Random Forest algoritmasında birden fazla karar ağacının tahminlerinin nasıl birleştirildiğini ele alan ders notu.",
+        topics: ["Random Forest", "Karar ağaçları", "Topluluk öğrenmesi"],
+        pdfs: [
+          {
+            title: "Random Forest — 14. Hafta",
+            type: "PDF",
+            file: "/pdf/Veri Madenciliği/Random Forest-14.hafta Ders Notu.pdf",
+          },
+        ],
+      },
     ],
   },
   {
